@@ -10,7 +10,8 @@ Table Orders {
 
 Table Customers {
   customer_id integer [primary key, not null]
-  customer_username varchar [not null]
+  customer_username varchar [not null, unique]
+  cstomer_fullname varchar [not null]
   customer_address varchar
   created_at timestamp [not null]
 }
@@ -20,7 +21,7 @@ Table Products {
   product_name varchar [not null]
   product_description text
   created_at timestamp [not null]
-  product_price decimal(10,2)
+  product_price decimal(10,2) [not null]
   category_id integer [not null]
 }
 
@@ -36,6 +37,7 @@ Table Order_Items {
   product_id integer [not null]
   created_at timestamp [not null]
   quantity integer [not null]
+  unit_price decimal(10,2) [not null]
 
   indexes {
     (order_id, product_id) [pk]
