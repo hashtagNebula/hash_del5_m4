@@ -11,12 +11,17 @@ Capture relationships. Convert up to 2NF. Use VSCode and Git to upload work to r
 
 ## List of files produced in the day 3 session:
 
-* createDB.sql - contains SQL code to create tables
-* database_diagram.dbml - contain ERD diagram code
-* data base_diagrampng - Screenshot of current ERD (from code provisioned)
+* /Day 3/createDB.sql - contains SQL code to create tables
+* /Day 3/database_diagram.dbml - contain ERD diagram code
+* /Day 3/database_diagram.png - Screenshot of current ERD (from code provisioned)
 * readme.md - a file containing basic information about repo and stretch goals work. 
 
+## Stretch 1:
 
+A file with SQL code has been added to the repo.
+
+## Stretch 2:
+N/A - already shared by instructor.
 
 ## Stretch 3:
 
@@ -26,7 +31,7 @@ One of the auth methods to GitHub in an enterprise would be linking SSH key to S
 
 Another method would be provisioning brand new account to all the employees who need access to repos, where (in order to login / auth) user need to use actual SSO login to access the site.
 
-## Advanced stretch
+## Advanced Stretch Task
 
 Look into advanced ways of storing secrets within GitHub Repos.
 
