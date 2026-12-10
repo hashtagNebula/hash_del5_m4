@@ -1,41 +1,41 @@
-
+// Use DBML to define your database structure
+// Docs: https://dbml.dbdiagram.io/docs
 
 Table Orders {
-  order_id integer [primary key]
+  order_id integer [primary key, not null] 
   order_date datetime [not null]
-  customer_id integer
+  customer_id integer [not null]
   created_at timestamp [not null]
 }
 
 Table Customers {
-  customer_id integer [primary key]
-  customer_username varchar
+  customer_id integer [primary key, not null]
+  customer_username varchar [not null]
   customer_address varchar
-  created_at timestamp
-  active_customer bool
+  created_at timestamp [not null]
 }
 
 Table Products {
-  product_id integer [primary key]
-  product_name varchar
-  product_description text [note: 'Content of the post']
-  created_at timestamp
-  product_price float
-  product_category_id varchar
+  product_id integer [primary key, not null]
+  product_name varchar [not null]
+  product_description text
+  created_at timestamp [not null]
+  product_price decimal(10,2)
+  category_id integer [not null]
 }
 
-Table Product_Category {
-  product_category_id integer [primary key]
-  category_name varchar
+Table Product_Categories {
+  category_id integer [primary key, not null]
+  category_name varchar [not null]
   category_description text
 
 }
 
 Table Order_Items {
-  order_id integer
-  product_id integer
-  created_at timestamp
-  quantity integer
+  order_id integer [not null]
+  product_id integer [not null]
+  created_at timestamp [not null]
+  quantity integer [not null]
 
   indexes {
     (order_id, product_id) [pk]
@@ -45,5 +45,5 @@ Table Order_Items {
 
 Ref: Order_Items.(order_id) > Orders.(order_id)
 Ref: Order_Items.(product_id) > Products.(product_id)
-Ref: Products.product_category_id > Product_Category.product_category_id
-Ref: Customers.customer_id > Orders.customer_id
+Ref: Products.category_id > Product_Categories.category_id
+Ref: Customers.customer_id < Orders.customer_id
