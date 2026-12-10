@@ -9,11 +9,14 @@ Tables Required:
 
 Capture relationships. Convert up to 2NF. Use VSCode and Git to upload work to repo. 
 
+## List of files produced in the day 3 session:
+
+* createDB.sql - contains SQL code to create tables
+* database_diagram.dbml - contain ERD diagram code
+* data base_diagrampng - Screenshot of current ERD (from code provisioned)
+* readme.md - a file containing basic information about repo and stretch goals work. 
 
 
->Learner: Marcin Wietrzycki
-
->Date: 2026-12-10
 
 ## Stretch 3:
 
@@ -24,3 +27,23 @@ One of the auth methods to GitHub in an enterprise would be linking SSH key to S
 Another method would be provisioning brand new account to all the employees who need access to repos, where (in order to login / auth) user need to use actual SSO login to access the site.
 
 ## Advanced stretch
+
+Look into advanced ways of storing secrets within GitHub Repos.
+
+GitHub offers  secret manager that's built in the repos. Requires write access to the repo and all secrets are encrypted. 
+
+* Secrets are not forkable.
+* Secrets require GitHub subscription. Free repos exclused.
+* Secrets are reffered to with placeholders like: ${{secret_name}} 
+* Maximum size of a secret is 48kB
+* Larger files can technically be stored in encrypted files, however there is a risk of accidentally printing content. 
+
+
+
+##
+##
+##
+
+>Learner: Marcin Wietrzycki
+
+>Date: 2026-12-10
